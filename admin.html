@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Symposium Assessment</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <div class="logo">
+                <i class="ph ph-shield-check"></i>
+                <h1>Admin Dashboard</h1>
+            </div>
+            <div class="actions">
+                <button id="export-btn" class="btn-primary">
+                    <i class="ph ph-download-simple"></i> Export CSV
+                </button>
+                <button id="clear-btn" class="btn-danger">
+                    <i class="ph ph-trash"></i> Clear Data
+                </button>
+            </div>
+        </header>
+
+        <div class="glass-card table-card">
+            <div class="table-container">
+                <table id="results-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>College</th>
+                            <th>Mobile</th>
+                            <th>Year</th>
+                            <th>Score</th>
+                            <th>%</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Rows injected via JS -->
+                    </tbody>
+                </table>
+                <div id="no-data" class="hidden">
+                    <p>No results found.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="admin.js"></script>
+</body>
+
+</html>

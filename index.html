@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symposium MCQ Assessment</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Background Elements -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+
+        <!-- Welcome Screen -->
+        <section id="welcome-screen" class="screen active">
+            <div class="glass-card">
+                <div class="header">
+                    <i class="ph ph-student header-icon"></i>
+                    <h1>Symposium Assessment</h1>
+                    <p>Welcome! Please enter your details to begin.</p>
+                </div>
+
+                <form id="user-form">
+                    <div class="input-group">
+                        <label for="username">Full Name</label>
+                        <input type="text" id="username" placeholder="e.g. John Doe" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Email / ID</label>
+                        <input type="email" id="email" placeholder="e.g. john@university.edu" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="college">College Name</label>
+                        <input type="text" id="college" placeholder="e.g. Engineering College" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="mobile">Mobile Number</label>
+                        <input type="tel" id="mobile" placeholder="e.g. 9876543210" required pattern="[0-9]{10}">
+                    </div>
+                    <div class="input-group">
+                        <label for="year">Year of Studying</label>
+                        <select id="year" required
+                            style="width: 100%; padding: 14px 16px; background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-color); border-radius: 12px; color: #fff; font-size: 16px; transition: var(--transition);">
+                            <option value="" disabled selected>Select Year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        Start Assessment <i class="ph ph-arrow-right"></i>
+                    </button>
+                </form>
+                <a href="admin.html" class="admin-link">
+                    <i class="ph ph-lock-key"></i> Admin
+                </a>
+            </div>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen hidden">
+            <div class="glass-card quiz-card">
+                <div class="quiz-header">
+                    <div class="progress-container">
+                        <span id="question-count">Question 1/10</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+                    <div class="timer">
+                        <i class="ph ph-clock"></i>
+                        <span id="time-left">00:00</span>
+                    </div>
+                </div>
+
+                <div class="question-container">
+                    <h2 id="question-text">Loading question...</h2>
+                    <div class="options-grid" id="options-container">
+                        <!-- Options injected via JS -->
+                    </div>
+                </div>
+
+                <div class="quiz-footer">
+                    <button id="prev-btn" class="btn-secondary" disabled>Previous</button>
+                    <button id="next-btn" class="btn-primary" disabled>Next Question</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="screen hidden">
+            <div class="glass-card result-card">
+                <div class="result-icon-container">
+                    <i class="ph ph-trophy result-icon"></i>
+                </div>
+                <h2>Assessment Complete!</h2>
+                <p id="greeting-msg">Great job, User!</p>
+
+                <div class="score-box">
+                    <span class="score-label">Your Score</span>
+                    <span id="final-score" class="score-value">0 / 0</span>
+                    <span id="percentage" class="score-percentage">0%</span>
+                </div>
+
+                <div class="result-actions">
+                    <button id="restart-btn" class="btn-secondary">Back to Home</button>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
